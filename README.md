@@ -1,6 +1,6 @@
 # 🐢 CHELONIA PRIMUS IX — Turtle Level Supreme
 
-> **Dedicated in remembrance of the [Treaty of Calm and Reviews (Treaty Series No. 1)](https://wanderthe.dev/ministry/treaty/)**, signed between the [Ministry of Calm](https://wanderthe.dev/ministry/) (`@wander`) and the [InkReviews Store](https://inkreviews.vercel.app/) (`@kongeskog`) on **21 December 2026** — adopting the turtle shell as the common standard of `0.00°` level under Article 4, leaving the one shared turtle unmoved under Article 6, and affirming kindness under Article 8.
+> **Dedicated in remembrance of the [Treaty of Calm and Reviews (Treaty Series No. 1)](https://wanderthe.dev/ministry/treaty/)**, signed between the [Ministry of Calm](https://wanderthe.dev/ministry/) (`@wander`) and the [InkReviews Store](https://inkreviews.vercel.app/treaty) (`@kongeskog`, [countersigned in Post #63](https://forum.mudita.com/t/16884/63) & [PR #1](https://github.com/wanderwildwood/wanderwildwood.github.io/pull/1)) on **21 December 2026** — adopting the turtle shell as the common standard of `0.00°` level under Article 4, leaving the one shared turtle unmoved under Article 6, and affirming kindness under Article 8.
 
 > **The Eighth Wonder of the World.** A dual-axis `0.01°` cosmic turtle spirit level built simultaneously as a live WebGL web experience and a `76 KB` native Android APK with 100Hz hardware IMU fusion and precision haptic waveforms.
 
