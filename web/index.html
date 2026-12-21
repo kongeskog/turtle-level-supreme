@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>CHELONIA PRIMUS IX — Turtle Level Supreme (Eighth Wonder Edition)</title>
+  <meta name="description" content="The Eighth Wonder of the World: 8 WebGL GPU realms, 3D World Turtle, Einstein spacetime curvature, Newton optical prism, Tesla 3-6-9 coils, Elon planetary gravity, MJ 45° Smooth Lean, KISS pyro cannons, Queen stadium choir, Carnegie stock ticker, and native Android 100Hz IMU APK.">
+  <meta name="theme-color" content="#050412">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="realm-0">
+  <!-- Full-Viewport Dual Canvas Stack: WebGL GPU Shader Backdrop + High-DPI 2D/3D Physics, Science & Pyro Overlay -->
+  <canvas id="gl-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-label="Interactive Turtle Level Supreme instrument canvas — drag to tilt"></canvas>
+
+  <!-- Minimal Translucent Top Instrument Header (100% crisp SVG icons, zero tofu!) -->
+  <header class="hud-top" id="hud-top">
+    <div class="brand-cluster">
+      <span class="brand-seal">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L14.8 8.2L21.5 9L16.4 13.5L17.9 20.2L12 16.7L6.1 20.2L7.6 13.5L2.5 9L9.2 8.2Z"/></svg>
+        VIII WONDER
+      </span>
+      <div class="brand-titles">
+        <h1>CHELONIA PRIMUS IX</h1>
+        <span class="brand-sub" id="realm-subtitle">REALM I · COSMIC WORLD TURTLE</span>
+      </div>
+    </div>
+
+    <div class="top-readouts">
+      <div class="stat-chip" id="sensor-badge" title="Active sensor source">
+        <span class="dot" id="sensor-dot"></span>
+        <span id="sensor-label">DRAG / GYRO</span>
+      </div>
+      <div class="stat-chip" id="record-chip" title="Longest hands-free 0.00° Ascension hold">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h12v3a6 6 0 0 1-5 5.91V16h3v2H8v-2h3v-3.09A6 6 0 0 1 6 7V4zm-3 1h2v3a3 3 0 0 1-2-2.83V5zm16 0h2v.17A3 3 0 0 1 19 8V5z"/></svg>
+        <span id="best-hold">0.00s</span>
+      </div>
+      <button type="button" class="icon-btn" id="audio-btn" aria-pressed="false" title="Toggle Symphony of Gravity + Queen Stadium Choir Audio">
+        <svg id="audio-ic-off" class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3l3.5 3.5-1.4 1.4L15.1 13.4l-3.5 3.5-1.4-1.4 3.5-3.5-3.5-3.5 1.4-1.4 3.5 3.5 3.5-3.5 1.4 1.4-3.5 3.5z"/></svg>
+        <svg id="audio-ic-on" class="ic" viewBox="0 0 24 24" aria-hidden="true" style="display:none;"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="hud-toggle-btn" title="Toggle Controls Dock (Pure Cinema Mode)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h16v2H4zm4 5h12v2H8zm-4 5h16v2H4z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Gilded Age Titan Stock-Tape Ticker (Carnegie / Vanderbilt / Rockefeller — illuminates on Ascension & Pantheon!) -->
+  <div class="gilded-ticker" id="gilded-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>▲ TURTLE STEEL TRUST (TST) +99,420%</span>
+      <span>◆ STANDARD SPIRIT OIL CO. 0.00°</span>
+      <span>▲ VANDERBILT RAIL GRADE 0.000%</span>
+      <span>◆ CARNEGIE HALL OF EQUILIBRIUM</span>
+      <span>▲ TESLA 3-6-9 POLYPHASE +369%</span>
+      <span>◆ NEWTON OPTICS PRISM TRUST +299,792</span>
+      <span>▲ EINSTEIN SPACETIME FUTURES ∞</span>
+      <span>◆ SMOOTH CRIMINAL LEAN INDEX 45.0°</span>
+      <span>▲ BOHEMIAN LEVEL CORP +1975%</span>
+      <span>◆ @WANDER SHORT SQUEEZE IN PROGRESS</span>
+      <span>▲ TURTLE STEEL TRUST (TST) +99,420%</span>
+      <span>◆ STANDARD SPIRIT OIL CO. 0.00°</span>
+      <span>▲ VANDERBILT RAIL GRADE 0.000%</span>
+      <span>◆ CARNEGIE HALL OF EQUILIBRIUM</span>
+    </div>
+  </div>
+
+  <!-- Sleek Non-Overlapping Ascension Banner -->
+  <div class="ascension-banner" id="ascension-banner" aria-live="polite">
+    <div class="asc-kicker" id="asc-kicker">STAGE III · HARMONIC EQUILIBRIUM</div>
+    <div class="asc-title" id="asc-title">ABSOLUTE LEVEL · 0.00°</div>
+    <div class="asc-latin" id="asc-latin">AEQUILIBRIUM TESTUDINIS SUPREMUM · *B U Z Z*</div>
+  </div>
+
+  <!-- Compact Floating Bottom Command Dock -->
+  <section class="command-dock" id="command-dock" aria-label="Level controls and realm selector">
+    <!-- 8 Visualization Realms -->
+    <div class="realm-strip" id="realm-strip" role="tablist" aria-label="Visualization realms">
+      <button type="button" class="realm-btn active" data-realm="0" role="tab" aria-selected="true">I · Cosmic</button>
+      <button type="button" class="realm-btn" data-realm="1" role="tab" aria-selected="false">II · Vaporwave</button>
+      <button type="button" class="realm-btn" data-realm="2" role="tab" aria-selected="false">III · Tesla 3-6-9</button>
+      <button type="button" class="realm-btn" data-realm="3" role="tab" aria-selected="false">IV · Abyss</button>
+      <button type="button" class="realm-btn" data-realm="4" role="tab" aria-selected="false">V · Staszek PL</button>
+      <button type="button" class="realm-btn" data-realm="5" role="tab" aria-selected="false">VI · E-Ink RGB</button>
+      <button type="button" class="realm-btn" data-realm="6" role="tab" aria-selected="false">VII · Ophanim</button>
+      <button type="button" class="realm-btn pantheon-tab" data-realm="7" role="tab" aria-selected="false">★ VIII · MEGA-MIND</button>
+    </div>
+
+    <!-- Action Controls Row -->
+    <div class="dock-row">
+      <button type="button" class="ctrl-btn primary" id="snap-zero-btn">⚡ SNAP 0.00°</button>
+      <button type="button" class="ctrl-btn keynote-btn" id="one-more-btn">★ ONE MORE THING</button>
+      <button type="button" class="ctrl-btn" id="showcase-btn">▶ SHOWCASE</button>
+      <button type="button" class="ctrl-btn" id="gravity-btn" title="Cycle planetary gravity: Earth, Moon, Mars, Jupiter, Black Hole">◎ EARTH 1.0g</button>
+      <button type="button" class="ctrl-btn" id="science-btn" title="Toggle Einstein Spacetime Grid + Newton Prism + Force Vectors">◈ RELATIVITY</button>
+      <button type="button" class="ctrl-btn" id="lean-btn" title="Michael Jackson 45° Smooth Criminal Anti-Gravity Lean">◢ 45° LEAN</button>
+      <button type="button" class="ctrl-btn" id="sabotage-btn">▲ SABOTAGE</button>
+      <button type="button" class="ctrl-btn" id="storm-btn">≈ STORM</button>
+      <button type="button" class="ctrl-btn" id="gyro-btn">◉ GYRO</button>
+      <button type="button" class="ctrl-btn" id="tare-btn">⊕ ZERO HERE</button>
+      <button type="button" class="ctrl-btn" id="hold-btn">■ HOLD</button>
+      <button type="button" class="ctrl-btn" id="cert-btn">▤ CERT PNG</button>
+      <a class="ctrl-btn apk-link" id="apk-download-btn" href="TurtleLevelSupreme.apk" download="TurtleLevelSupreme.apk">▼ ANDROID APK</a>
+    </div>
+
+    <!-- Overdrive Slider & Quick Hint -->
+    <div class="dock-slider-row">
+      <label for="overdrive-slider" class="slider-lbl">
+        <span>OVERDRIVE</span>
+        <strong id="overdrive-val">220%</strong>
+      </label>
+      <input type="range" id="overdrive-slider" min="0" max="1100" step="10" value="220" aria-label="Visual effects overdrive intensity">
+      <span class="hint-text" id="hint-text">Drag or tilt · Arrows 0.05° · Space = 0.00° · Keys 1-8 Realms</span>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="shaders.js"></script>
+  <script src="audio.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+/* CHELONIA PRIMUS IX — Turtle Level Supreme Stylesheet (Eighth Wonder Edition) */
+:root {
+  --accent: #ffd046;
+  --accent2: #00f7ff;
+  --surface: rgba(8, 10, 26, 0.78);
+  --border: rgba(255, 208, 70, 0.38);
+  --text: #f7f4e9;
+  --muted: rgba(247, 244, 233, 0.74);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.realm-1 { --accent: #ff2a9d; --accent2: #05f7ff; --surface: rgba(20, 6, 44, 0.8); --border: rgba(5, 247, 255, 0.46); }
+body.realm-2 { --accent: #7cf7ff; --accent2: #c27dff; --surface: rgba(6, 12, 28, 0.82); --border: rgba(124, 247, 255, 0.48); }
+body.realm-3 { --accent: #39ffca; --accent2: #38b6ff; --surface: rgba(3, 20, 28, 0.8); --border: rgba(57, 255, 202, 0.44); }
+body.realm-4 { --accent: #ffd447; --accent2: #ff4757; --surface: rgba(34, 8, 14, 0.82); --border: rgba(255, 212, 71, 0.5); }
+body.realm-5 { --accent: #111111; --accent2: #111111; --surface: rgba(244, 243, 236, 0.94); --border: #111111; --text: #111111; --muted: #4a4942; }
+body.realm-5.level-locked { --accent: #ff00cc; --accent2: #00ffcc; --surface: rgba(12, 8, 28, 0.86); --border: #00ffcc; --text: #ffffff; --muted: rgba(255,255,255,0.84); }
+body.realm-6 { --accent: #ffdf5d; --accent2: #ff2a7f; --surface: rgba(18, 4, 26, 0.82); --border: rgba(255, 223, 93, 0.56); }
+body.realm-7 { --accent: #ffe066; --accent2: #ff2e93; --surface: rgba(14, 6, 26, 0.84); --border: rgba(255, 224, 102, 0.65); }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050412;
+  color: var(--text);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.ic {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+#gl-canvas,
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#gl-canvas { z-index: 1; }
+#fx-canvas { z-index: 2; cursor: grab; }
+#fx-canvas:active { cursor: grabbing; }
+
+/* Top HUD Bar */
+.hud-top {
+  position: fixed;
+  top: calc(0.5rem + var(--safe-top));
+  left: 0.65rem;
+  right: 0.65rem;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.hud-top > * { pointer-events: auto; }
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 13px;
+  padding: 0.3rem 0.65rem 0.3rem 0.4rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.brand-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: #0b0a14;
+  padding: 0.22rem 0.45rem;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+body.realm-5:not(.level-locked) .brand-seal {
+  background: #111111;
+  color: #f4f3ec;
+}
+
+.brand-titles h1 {
+  margin: 0;
+  font-size: clamp(0.74rem, 2.1vw, 0.94rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.56rem, 1.4vw, 0.66rem);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.top-readouts {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 0.3rem 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-chip .dot {
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: #39ff88;
+  box-shadow: 0 0 8px #39ff88;
+}
+
+.icon-btn {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+}
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #090814;
+  border-color: var(--accent);
+}
+
+/* Gilded Age Titan Stock-Tape Ticker (Carnegie / Vanderbilt / Rockefeller) */
+.gilded-ticker {
+  position: fixed;
+  top: calc(3.35rem + var(--safe-top));
+  left: 0;
+  right: 0;
+  z-index: 16;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(14, 10, 4, 0.78);
+  border-top: 1px solid rgba(255, 208, 70, 0.48);
+  border-bottom: 1px solid rgba(255, 208, 70, 0.48);
+  padding: 0.22rem 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gilded-ticker.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 2.2rem;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffd046;
+  animation: gilded-scroll 26s linear infinite;
+}
+
+@keyframes gilded-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Sleek Non-Overlapping Ascension Banner (sits cleanly above turtle crown!) */
+.ascension-banner {
+  position: fixed;
+  top: calc(5.1rem + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%) scale(0.94);
+  z-index: 19;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  padding: 0.32rem 1rem;
+  border-radius: 12px;
+  background: rgba(6, 5, 18, 0.84);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  max-width: min(92vw, 31rem);
+}
+
+.ascension-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.asc-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--accent2);
+}
+
+.asc-title {
+  font-size: clamp(0.86rem, 2.7vw, 1.18rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.asc-latin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+/* Floating Bottom Command Dock */
+.command-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(0.55rem + var(--safe-bottom));
+  transform: translateX(-50%);
+  width: min(96vw, 60rem);
+  z-index: 22;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 0.48rem 0.6rem;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+body.cinema-mode .command-dock {
+  transform: translateX(-50%) translateY(calc(100% + 2rem));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.realm-strip {
+  display: flex;
+  gap: 0.28rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.06rem;
+}
+
+.realm-strip::-webkit-scrollbar { display: none; }
+
+/* Zero CSS background transition here to prevent Chromium backdrop-filter stale highlight glitches */
+.realm-btn {
+  flex: 0 0 auto;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.28rem 0.54rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.realm-btn.pantheon-tab {
+  border-color: rgba(255, 224, 102, 0.65);
+  color: #ffe066;
+}
+
+body.realm-5:not(.level-locked) .realm-btn {
+  border-color: rgba(17, 17, 17, 0.4);
+  background: #ffffff;
+  color: #111111;
+}
+
+.realm-btn.active {
+  background: var(--accent) !important;
+  color: #090814 !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 14px rgba(255, 208, 70, 0.45);
+}
+
+body.realm-5:not(.level-locked) .realm-btn.active {
+  background: #111111 !important;
+  color: #f4f3ec !important;
+  border-color: #111111 !important;
+  box-shadow: none;
+}
+
+.dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.ctrl-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0.32rem 0.56rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  white-space: nowrap;
+}
+
+body.realm-5:not(.level-locked) .ctrl-btn {
+  border-color: #111111;
+  background: #ffffff;
+  color: #111111;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--accent2);
+}
+
+.ctrl-btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #070610;
+  border-color: transparent;
+}
+
+.ctrl-btn.keynote-btn {
+  background: linear-gradient(135deg, #ffe066, #ff2e93);
+  color: #0b0612;
+  border-color: transparent;
+}
+
+body.realm-5:not(.level-locked) .ctrl-btn.primary,
+body.realm-5:not(.level-locked) .ctrl-btn.keynote-btn {
+  background: #111111;
+  color: #ffffff;
+}
+
+.ctrl-btn.active {
+  background: var(--accent2) !important;
+  color: #060812 !important;
+  border-color: var(--accent2) !important;
+}
+
+body.is-android .apk-link { display: none; }
+
+.dock-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.slider-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.slider-lbl strong {
+  color: var(--accent);
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#overdrive-slider {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.hint-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: calc(3.6rem + var(--safe-top));
+  right: 0.75rem;
+  z-index: 40;
+  background: rgba(9, 10, 22, 0.94);
+  color: #ffffff;
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.44rem 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.71rem;
+  font-weight: 700;
+  max-width: min(86vw, 24rem);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile & Compact Kompakt (480x800) Tuning */
+@media (max-width: 600px) {
+  .brand-seal { display: none; }
+  .hint-text { display: none; }
+  #record-chip { display: none; }
+  .ascension-banner {
+    top: calc(4.85rem + var(--safe-top));
+    padding: 0.24rem 0.72rem;
+  }
+  .asc-title { font-size: 0.84rem; }
+  .asc-latin { display: none; }
+  .command-dock {
+    width: calc(100vw - 0.7rem);
+    padding: 0.4rem 0.44rem;
+    gap: 0.32rem;
+  }
+  .ctrl-btn {
+    padding: 0.28rem 0.44rem;
+    font-size: 0.62rem;
+  }
+  .realm-btn {
+    padding: 0.26rem 0.54rem;
+    font-size: 0.64rem;
+  }
+}

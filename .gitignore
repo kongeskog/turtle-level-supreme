@@ -1,0 +1,13 @@
+android/.gradle/
+android/.kotlin/
+android/app/build/
+android/build/
+android/local.properties
+android/release.keystore
+android/keystore.properties
+android/app/src/main/assets/www/
+.vercel/
+web/.vercel/
+dist/
+*.apk
+.DS_Store

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:fillColor="#09071a"
+        android:pathData="M0,0h512v512h-512z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#ffd046"
+        android:strokeWidth="14"
+        android:pathData="M256,42 A214,214 0 1,0 256,470 A214,214 0 1,0 256,42 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00f7ff"
+        android:strokeWidth="6"
+        android:pathData="M256,74 A182,182 0 1,0 256,438 A182,182 0 1,0 256,74 Z" />
+    <!-- Geometric World Turtle -->
+    <path
+        android:fillColor="#163b47"
+        android:strokeColor="#ffd046"
+        android:strokeWidth="12"
+        android:pathData="M116,320 C124,186 388,186 396,320 Z" />
+    <path
+        android:fillColor="#1d4d44"
+        android:strokeColor="#ffd046"
+        android:strokeWidth="10"
+        android:pathData="M420,242 A32,32 0 1,0 420,306 A32,32 0 1,0 420,242 Z" />
+    <path
+        android:fillColor="#39ff88"
+        android:pathData="M432,262 A8,8 0 1,0 432,278 A8,8 0 1,0 432,262 Z" />
+    <!-- Glowing Spirit Vial -->
+    <path
+        android:fillColor="#041819"
+        android:strokeColor="#00f7ff"
+        android:strokeWidth="9"
+        android:pathData="M172,248 L340,248 A24,24 0 0,1 340,296 L172,296 A24,24 0 0,1 172,248 Z" />
+    <path
+        android:fillColor="#39ff88"
+        android:pathData="M256,256 A22,16 0 1,0 256,288 A22,16 0 1,0 256,256 Z" />
+</vector>
