@@ -129,6 +129,8 @@
   const ascLatin = $("asc-latin");
   const snapZeroBtn = $("snap-zero-btn");
   const oneMoreBtn = $("one-more-btn");
+  const bassDropBtn = $("bass-drop-btn");
+  const soundStyleBtn = $("sound-style-btn");
   const showcaseBtn = $("showcase-btn");
   const gravityBtn = $("gravity-btn");
   const scienceBtn = $("science-btn");
@@ -240,6 +242,8 @@
     nextBeatAt: 0,
     beatStep: 0,
     beatPulse: 0,
+    subPump: 0,
+    fftBins: null,
 
     w: window.innerWidth,
     h: window.innerHeight,
@@ -909,13 +913,37 @@
       drawOphanimRings(ctx, cx, cy, R, bubbleWorldX, bubbleWorldY, t, state.lockStrength);
     }
 
-    // --- ARTICULATED WORLD TURTLE ---
+    // Articulated World Turtle
     ctx.save();
     ctx.translate(cx, cy + Math.sin(t * 2.1) * 3.2);
     ctx.rotate(turtleRot);
-    const beatBump = 1 + state.beatPulse * 0.045;
+    const beatBump = 1 + state.beatPulse * 0.045 + state.subPump * 0.095;
     const breathe = (1 + Math.sin(t * 2.4) * 0.015) * beatBump;
     ctx.scale(breathe, breathe);
+
+    // 360° LIVE FFT RADIAL SUB-BASS SPECTRUM VISUALIZER RING (reacts to Skrillex/Zimmer/Deadmau5/Nero/Mozart!)
+    if (state.fftBins && synth.enabled && !isCalmEink) {
+      const bins = state.fftBins;
+      const barCount = 48;
+      ctx.save();
+      for (let i = 0; i < barCount; i++) {
+        const binIdx = Math.floor((i / barCount) * Math.min(40, bins.length));
+        const val = bins[binIdx] / 255;
+        if (val < 0.04) continue;
+        const a = (i / barCount) * TAU - Math.PI * 0.5;
+        const r0 = R * 1.01;
+        const barLen = val * R * (0.48 + state.overdrive * 0.07);
+        const r1 = r0 + barLen;
+        ctx.strokeStyle = i < 12 ? rm.accent : (i % 2 === 0 ? rm.accent2 : "#ffffff");
+        ctx.lineWidth = i < 10 ? 3.2 : 2.1;
+        ctx.globalAlpha = 0.35 + val * 0.65;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+        ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
 
     if (!isCalmEink) {
       const aura = ctx.createRadialGradient(0, 0, R * 0.2, 0, 0, R * 1.25);
@@ -1868,7 +1896,13 @@
       ascBanner.classList.remove("visible");
     }
 
-    synth.updateDrone(totalDeg, state.lockStrength, state.ascendStrength, state.overdrive);
+    synth.updateDrone(totalDeg, state.lockStrength, state.ascendStrength, state.overdrive, state.stage);
+    const spec = synth.sampleSpectrum();
+    state.fftBins = spec.bins;
+    state.subPump = spec.sub;
+    if (spec.sub > 0.68 && state.stage >= 3) {
+      state.screenShake = Math.max(state.screenShake, spec.sub * (3.5 + state.overdrive * 0.65));
+    }
 
     // 10. Step Fireworks, Particles, Shockwaves, Shake & Flash
     state.screenShake *= Math.exp(-dt * 11);
@@ -1924,9 +1958,9 @@
       time: state.time,
       rollRad,
       pitchRad,
-      speed: state.angSpeed,
+      speed: state.angSpeed + state.subPump * 4.5,
       lock: state.lockStrength,
-      ascend: state.ascendStrength,
+      ascend: Math.min(1.0, state.ascendStrength + state.subPump * 0.45),
       overdrive: state.overdrive,
       realm: state.realm,
       grav: grav.warp
@@ -2162,8 +2196,34 @@
     showToast("Snapped to 0.00° — hold steady for 5-Stage Ascension!");
   }
 
+  function syncAudioBtnUi() {
+    const on = synth.enabled;
+    audioIcOff.style.display = on ? "none" : "inline-block";
+    audioIcOn.style.display = on ? "inline-block" : "none";
+    audioBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function triggerBassDrop() {
+    if (!synth.enabled) {
+      synth.setEnabled(true);
+      syncAudioBtnUi();
+    }
+    synth.playNuclearBassDrop();
+    state.screenShake = Math.min(22, 10 + state.overdrive * 1.8);
+    state.flashAlpha = 0.42;
+    const cx = state.w * 0.5, cy = state.h * 0.48;
+    spawnShockwave(1.65, REALMS[state.realm].accent);
+    spawnShockwave(1.15, REALMS[state.realm].accent2);
+    spawnBurst(cx, cy, 110, { confetti: true, turtles: true, notes: true, maxSpd: 540, life: 1.6 });
+    showToast("▼ NUCLEAR SUB-BASS DROP: ZIMMER BWAAAM + SKRILLEX GROWL + NERO REESE!");
+  }
+
   // --- STEVE JOBS "ONE MORE THING..." KEYNOTE FINALE! ---
   function triggerOneMoreThing() {
+    if (!synth.enabled) {
+      synth.setEnabled(true);
+      syncAudioBtnUi();
+    }
     setRealm(7); // Mega-Mind Pantheon!
     state.scienceMode = true;
     scienceBtn.classList.add("active");
@@ -2180,14 +2240,16 @@
     state.roll = 0;
     state.pitch = 0;
     state.holdSec = Math.max(state.holdSec, 4.1);
+    state.screenShake = 18;
     spawnShockwave(1.8, "#ffe066");
     spawnShockwave(1.3, "#ff2e93");
     spawnBurst(state.w * 0.5, state.h * 0.48, 170, { confetti: true, turtles: true, notes: true, maxSpd: 620, life: 2.2 });
     launchFirework();
     launchFirework();
     launchFirework();
+    synth.playNuclearBassDrop();
     synth.playBohemianEncore();
-    showToast("★ ONE MORE THING: FULL MEGA-MIND PANTHEON UNLEASHED! ★");
+    showToast("★ ONE MORE THING: FULL MEGA-MIND PANTHEON + SUB-BASS SYMPHONY UNLEASHED! ★");
   }
 
   // --- KEYBOARD SHORTCUTS ---
@@ -2203,6 +2265,8 @@
     } else if (e.key === " ") {
       e.preventDefault();
       snapToZero();
+    } else if (e.key === "b" || e.key === "B") {
+      triggerBassDrop();
     } else if (e.key >= "1" && e.key <= "8") {
       setRealm(Number(e.key) - 1);
     } else if (e.key === "h" || e.key === "H") {
@@ -2223,15 +2287,33 @@
 
   audioBtn.onclick = () => {
     const on = synth.setEnabled(!synth.enabled);
-    audioIcOff.style.display = on ? "none" : "inline-block";
-    audioIcOn.style.display = on ? "inline-block" : "none";
-    audioBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    showToast(on ? "Symphony of Gravity + Queen Stadium Choir ON!" : "Audio muted");
+    syncAudioBtnUi();
+    if (on) {
+      synth.playZimmerBwaaam(0.95);
+      showToast("SUB-BASS SYMPHONY ON: Skrillex · Deadmau5 · Nero · Mozart · Hans Zimmer!");
+    } else {
+      showToast("Audio muted");
+    }
   };
 
   hudToggleBtn.onclick = toggleCinemaMode;
   snapZeroBtn.onclick = snapToZero;
   oneMoreBtn.onclick = triggerOneMoreThing;
+  bassDropBtn.onclick = triggerBassDrop;
+
+  soundStyleBtn.onclick = () => {
+    const st = synth.cycleStyle();
+    soundStyleBtn.textContent = st.label;
+    if (!synth.enabled) {
+      synth.setEnabled(true);
+      syncAudioBtnUi();
+    }
+    if (st.id === 1) synth.playSkrillexGrowl(0.7, 8.0, 1.0);
+    else if (st.id === 2) { synth.playMau5Kick(true); synth.playMau5Pluck(440); }
+    else if (st.id === 3) synth.playZimmerBwaaam(1.0);
+    else synth.playNuclearBassDrop();
+    showToast(`Audio Engine: ${st.name}`);
+  };
 
   showcaseBtn.onclick = () => {
     state.showcase = !state.showcase;

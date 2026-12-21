@@ -24,7 +24,7 @@
   - **NATO Artillery Mils (`6400 mils`)** + gilded **Imperial Victory Laurels** on Ascension
   - **Gilded Age Stock-Tape Ticker** (`TURTLE STEEL TRUST +99,420% · STANDARD SPIRIT OIL CO. 0.00°`)
   - **45° Smooth Criminal Anti-Gravity Lean** (white fedora, stage spotlight, silver moonwalk glitter while still reading `0.00° SMOOTH`)
-  - **Twin Stadium Pyro Flame Cannons**, **THX Deep-Note pitch-converging Web Audio drone**, **Bohemian 4-part operatic choir**, **stadium stomp-stomp-clap pulse**, fireworks, and `1200×1200` Commemorative Level Certificate PNG export
+  - **Twin Stadium Pyro Flame Cannons**, **5-Titan Sub-Bass Symphony DSP Engine** (Skrillex FM YOY wobble growls + Deadmau5 128 BPM sidechained kicks & plucks + Nero detuned Reese bass & half-time snare + Mozart 16th-note harpsichord runs + Hans Zimmer seismic `36.7 Hz` BWAAAM brass through a `+7.5 dB` sub shelf, foldback waveshaper, 2.8s cathedral convolver, and brickwall limiter), **360° live FFT radial spectrum ring**, fireworks, and `1200×1200` Commemorative Level Certificate PNG export
 - **Native Android App (`com.kongeskog.turtlelevel`):**
   - Streams hardware `TYPE_ROTATION_VECTOR` (with gravity/accelerometer fallback) at 100Hz directly into `window.__onNativeSensor`
   - Drives API-31-safe `VibratorManager` haptic waveforms (`tick`, `fine`, `lock`, `ascend`, `sabotage`)

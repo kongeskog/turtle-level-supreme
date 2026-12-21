@@ -396,10 +396,19 @@ body.realm-5:not(.level-locked) .ctrl-btn {
   border-color: transparent;
 }
 
+.ctrl-btn.bass-btn {
+  background: linear-gradient(135deg, #7c3aed, #00f7ff);
+  color: #050412;
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.55);
+}
+
 body.realm-5:not(.level-locked) .ctrl-btn.primary,
-body.realm-5:not(.level-locked) .ctrl-btn.keynote-btn {
+body.realm-5:not(.level-locked) .ctrl-btn.keynote-btn,
+body.realm-5:not(.level-locked) .ctrl-btn.bass-btn {
   background: #111111;
   color: #ffffff;
+  box-shadow: none;
 }
 
 .ctrl-btn.active {
