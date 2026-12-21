@@ -158,6 +158,17 @@ body.realm-5:not(.level-locked) .brand-seal {
   box-shadow: 0 0 8px #39ff88;
 }
 
+.treaty-chip {
+  color: var(--accent);
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+.treaty-chip:hover {
+  background: var(--accent);
+  color: #090814;
+}
+
 .icon-btn {
   width: 2.1rem;
   height: 2.1rem;
@@ -488,6 +499,7 @@ body.is-android .apk-link { display: none; }
   .brand-seal { display: none; }
   .hint-text { display: none; }
   #record-chip { display: none; }
+  .treaty-chip { display: none; }
   .ascension-banner {
     top: calc(4.85rem + var(--safe-top));
     padding: 0.24rem 0.72rem;

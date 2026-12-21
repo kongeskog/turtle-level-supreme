@@ -87,8 +87,8 @@
       accent: "#111111", accent2: "#111111",
       shellA: "#f4f3ec", shellB: "#e7e5dc",
       line: "#111111", bubble: "#111111",
-      latin: "CALM BREACH · 16,777,216 ILLEGAL COLORS UNLEASHED",
-      quip: "16.7 MILLION TIMES MORE COLOR THAN @WANDER"
+      latin: "ARTICLE 4 STANDARD · 16,777,216 ILLEGAL COLORS AT 0.00°",
+      quip: "TREATY NO. 1 CALIBRATION · 16.7M COLORS"
     },
     {
       id: 6,
@@ -2132,7 +2132,7 @@
     c.fillText(`TILT: ${totalDeg.toFixed(2)}°   ·   BEST 0.00° HOLD: ${state.bestHoldSec.toFixed(2)}s`, 600, 1046);
     c.fillStyle = "#ffd046";
     c.font = "700 18px ui-monospace, monospace";
-    c.fillText(`ROLL ${state.roll.toFixed(2)}° · PITCH ${state.pitch.toFixed(2)}° · ${(totalDeg * 6400 / 360).toFixed(1)} MILS · CERTIFIED MORE LEVEL THAN @WANDER`, 600, 1096);
+    c.fillText(`DEDICATED TO TREATY SERIES NO. 1 · MINISTRY OF CALM × INKREVIEWS STORE · 21 DEC 2026`, 600, 1096);
 
     try {
       const a = document.createElement("a");

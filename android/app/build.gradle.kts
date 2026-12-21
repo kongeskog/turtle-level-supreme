@@ -22,8 +22,8 @@ android {
         applicationId = "com.kongeskog.turtlelevel"
         minSdk = 31
         targetSdk = 31 // Matches Mudita Kompakt Android 12 & runs on all modern Android 12-16 devices
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.1.2"
     }
 
     signingConfigs {
