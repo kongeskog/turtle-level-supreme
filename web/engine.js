@@ -1837,7 +1837,6 @@
       spawnShockwave(0.95, rm.accent2);
       spawnBurst(cx, cy, 95, { confetti: true, turtles: true, notes: true, maxSpd: 440, life: 1.5 });
       synth.playLockFanfare();
-      state.nextBeatAt = t + 0.45;
     } else if (state.stage < 3 && state.prevStage >= 3) {
       document.body.classList.remove("level-locked");
     }
@@ -1857,13 +1856,11 @@
       state.nextFireworkAt = t + 0.42;
     }
 
-    // Queen "We Will Level You" Stadium Stomp-Stomp-Clap Pulse during Stage 4 & 5!
+    // Visual beat pulse strictly driven by the single 128.00 BPM AudioContext master clock (zero competing drum timer!)
     state.beatPulse *= Math.exp(-dt * 9);
-    if (state.stage >= 4 && t >= state.nextBeatAt) {
-      synth.playStadiumBeat(state.beatStep);
-      state.beatPulse = (state.beatStep % 4 === 2) ? 1.0 : 0.6;
-      state.beatStep += 1;
-      state.nextBeatAt = t + 0.42;
+    const clockPulse = synth.consumeBeatPulse();
+    if (clockPulse > 0) {
+      state.beatPulse = Math.max(state.beatPulse, clockPulse);
     }
 
     // Continuous fountain & fireworks at Stage 4/5
@@ -2240,6 +2237,9 @@
     state.roll = 0;
     state.pitch = 0;
     state.holdSec = Math.max(state.holdSec, 4.1);
+    state.stage = 5;
+    state.prevStage = 5;
+    document.body.classList.add("level-locked");
     state.screenShake = 18;
     spawnShockwave(1.8, "#ffe066");
     spawnShockwave(1.3, "#ff2e93");
@@ -2248,8 +2248,7 @@
     launchFirework();
     launchFirework();
     synth.playNuclearBassDrop();
-    synth.playBohemianEncore();
-    showToast("★ ONE MORE THING: FULL MEGA-MIND PANTHEON + SUB-BASS SYMPHONY UNLEASHED! ★");
+    showToast("★ ONE MORE THING: FULL MEGA-MIND PANTHEON + 128 BPM SUB-BASS SYMPHONY! ★");
   }
 
   // --- KEYBOARD SHORTCUTS ---
@@ -2308,11 +2307,13 @@
       synth.setEnabled(true);
       syncAudioBtnUi();
     }
-    if (st.id === 1) synth.playSkrillexGrowl(0.7, 8.0, 1.0);
-    else if (st.id === 2) { synth.playMau5Kick(true); synth.playMau5Pluck(440); }
-    else if (st.id === 3) synth.playZimmerBwaaam(1.0);
-    else synth.playNuclearBassDrop();
-    showToast(`Audio Engine: ${st.name}`);
+    if (state.stage < 3) {
+      if (st.id === 1) synth.playSkrillexGrowl(0.46875, 6.4);
+      else if (st.id === 2) { synth.playMau5Kick(true); synth.playMau5Pluck(293.66); }
+      else if (st.id === 3) synth.playZimmerBwaaam(1.0);
+      else synth.playNuclearBassDrop();
+    }
+    showToast(`Audio Engine: ${st.name} (switches cleanly on downbeat)`);
   };
 
   showcaseBtn.onclick = () => {
